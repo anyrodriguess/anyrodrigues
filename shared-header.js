@@ -1,30 +1,15 @@
-// This file creates the same header on every page.
-// Edit the text or links here once to update the whole website.
-const siteHeader = `<div id="global-site-header">
-  <header class="universal-site-header">
-    <div class="universal-site-identity">
-      <h1>ANY RODRIGUES</h1>
-      <p>molecular bioengineer / retinal electrophysiology / disease modelling</p>
-    </div>
-    <div class="universal-status">
-      <strong>STATUS:</strong>
-      <span><span class="universal-online-dot"></span> online</span>
-    </div>
-  </header>
-  <nav class="universal-site-nav" aria-label="Main navigation">
-    <a href="index.html">HOME</a>
-    <a href="index.html">ABOUT</a>
-    <a href="research.html">RESEARCH</a>
-    <a href="projects.html">PROJECTS</a>
-    <a href="Any_Rodrigues_CV.pdf" target="_blank" rel="noopener">CV</a>
-    <a href="mailto:anycgrodrigues@gmail.com">CONTACT</a>
-  </nav>
-</div>`;
-document.currentScript.insertAdjacentHTML("beforebegin", siteHeader);
-
-const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('#global-site-header .universal-site-nav a').forEach(link => {
-  if (link.getAttribute('href') === currentPage) {
-    link.setAttribute('aria-current', 'page');
-  }
-});
+// Shared compact Windows-style portfolio header.
+(() => {
+  const script = document.currentScript;
+  script.insertAdjacentHTML('beforebegin', `<div id="global-site-header" class="compact-portfolio-header">
+    <div class="portfolio-titlebar"><span>Any Rodrigues — Scientific Portfolio</span><span class="portfolio-chrome" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+    <nav class="portfolio-menu" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="mailto:anycgrodrigues@gmail.com">Contact</a>
+    </nav>
+  </div>`);
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const section = ['crtd.html','dzne.html','neurodegenerative-disease-models.html'].includes(page) ? 'research.html' : page === 'neurodose.html' ? 'projects.html' : page;
+  document.querySelectorAll('#global-site-header .portfolio-menu a').forEach(a => {
+    if (a.getAttribute('href') === section) a.setAttribute('aria-current', page === section ? 'page' : 'location');
+  });
+})();
